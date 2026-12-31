@@ -1,56 +1,97 @@
-# Noir Music
+<p align="center">
+  <img src="docs/heroi.svg" width="100%" alt="Noir Music. Seus amigos ouvem a mesma música, ao vivo. Nasceu aqui; hoje é o Ouvir junto, dentro do Noir.">
+</p>
 
-Seus amigos ouvem **a mesma música que você, ao vivo**, sem precisar de Premium. Quem toca usa o
-Spotify ou o Apple Music do próprio Mac; o Noir Music manda o som pra roda e todo mundo controla:
-tocar/pausar, voltar, pular, adiantar, buscar e pôr na fila.
+<p align="center">
+  <a href="https://github.com/licasmp4/Noir-downloads"><b>Baixar o Noir</b></a> &nbsp;·&nbsp; <a href="#como-funciona">Como funciona</a> &nbsp;·&nbsp; <a href="#para-quem-mexe-no-código">Código</a>
+</p>
 
-- **Som:** Opus estéreo 48 kHz a 256 kbps (transparente pro ouvido), cada pacote leva uma cópia do
-  anterior (se um se perde na internet, o próximo traz ele de volta) e a folga cresce sozinha se a
-  internet oscilar. O Noir Music pega o som **só do app de música**: aviso, Discord e o resto do computador
-  ficam de fora. O volume do app é compensado (Spotify a 50 % não deixa os amigos ouvindo baixo).
-- **Conexão:** a rede do [Noir](https://github.com/licasmp4/Noir-downloads): código `NM-XXXX-XXXX`,
-  direto entre os computadores e relay quando a internet não deixa.
-- **Detecta sozinho** se a música está no Spotify ou no Apple Music.
-- **Visual:** preto e cinza, capa em alta (2000 px) no palco e o player de vidro com a lente do
-  Canopy 2 entortando a própria capa.
+> [!IMPORTANT]
+> **O Noir Music virou o Ouvir junto, dentro do [Noir](https://github.com/licasmp4/Noir-downloads).** É lá que ele continua crescendo. Este repositório guarda o app original, de 18 de novembro de 2026, e não recebe mais novidades.
 
-## Quem pode o quê
 
-| | Mac | Windows |
-|---|---|---|
-| Ouvir e controlar | sim | sim |
-| Tocar (abrir a Noir Music) | sim | ainda não |
+<p align="center">
+  <img src="docs/ouvir-junto.jpg" width="100%" alt="O Ouvir junto dentro do Noir, com a capa grande, a letra sincronizada e a fila.">
+</p>
+<p align="center"><sub>O Ouvir junto, hoje, dentro do Noir. Capa, música e artista do print foram inventados.</sub></p>
 
-| Busca | Como |
-|---|---|
-| Spotify | catálogo inteiro. Quem toca cria um app grátis em [developer.spotify.com](https://developer.spotify.com/dashboard) e cola o Client ID e o Secret nos ajustes do Noir Music |
-| Apple Music | a biblioteca de quem toca (o catálogo inteiro exige a conta de desenvolvedor da Apple) |
+<br>
 
-## Baixar
+<h2 align="center">O que mudou de lá para cá</h2>
 
-- Windows: [NoirMusic-Windows.zip](https://github.com/licasmp4/Noir-Music/releases/download/windows/NoirMusic-Windows.zip), extraia e abra o `NoirMusic.exe`.
-- Mac: compile com `./mac/build-app.sh` (precisa de `brew install opus`). Na primeira vez o Mac pede
-  permissão de **Gravação de Tela e Áudio do Sistema** (pro som) e de **Automação** (pra controlar o
-  Spotify/Apple Music).
+| | Noir Music, o original | Ouvir junto, no Noir |
+|:---|:---:|:---:|
+| **Ouvir e controlar** | Mac e Windows | Mac, Windows e Linux |
+| **Tocar para a sala** | só no Mac | Mac, Windows e Linux |
+| **Ouvir no celular** | não | Android |
+| **Letra traduzida** | não | sim |
+| **Perfil, amigos e conquistas** | não | sim |
+| **Tela e câmera na mesma turma** | não | sim |
+| **Atualiza com um clique** | não | sim |
 
-## Aviso
+<br>
 
-Retransmitir o som do Spotify ou do Apple Music vai contra os termos de uso deles. Use com o seu grupo
-de amigos, por sua conta.
+<h2 align="center">Como funciona</h2>
+<p align="center">Quem toca usa o próprio app de música. O Noir Music leva o som para a sala, e todo mundo controla.</p>
 
-## Para quem mexe no código
+| | |
+|:---|:---|
+| **Som** | Opus estéreo, 48 kHz a 256 kbps. Cada pacote leva uma cópia do anterior: se um se perde, o próximo traz de volta. |
+| **Só a música** | No Mac, captura apenas o app de música. Avisos, Discord e o resto do computador ficam de fora. |
+| **Volume justo** | O volume de quem toca é compensado: o Spotify a 50% não deixa os amigos ouvindo baixo. |
+| **Conexão** | Um código `NM-XXXX-XXXX` e o som vai direto entre os computadores. Se a internet não deixar, passa por um retransmissor. |
+| **Letra** | Sincronizada, do LRCLIB. |
+| **Equalizador** | Dez faixas. |
+| **Visual** | A capa em alta no centro e o player de vidro, que entorta a própria capa. |
+
+<br>
+
+<h2 align="center">Para quem mexe no código</h2>
 
 ```
 app/src/
-  room.rs      a Noir Music: sala, fila, pedidos dos amigos, quem toca
-  audio.rs     Opus de música, cópia do pacote anterior, saída com folga
-  capture.rs   som só do app de música (ScreenCaptureKit)
-  player.rs    lê e controla Spotify/Apple Music (AppleScript, textos sempre como argumento)
-  search.rs    busca do Spotify (API oficial) e capas do iTunes
-  app.rs       as telas; glass_gl.rs = o vidro (mesmo do Noir)
-net/           a rede do Noir (+ mensagem "musica" repassada pela sala)
+  room.rs      a sala: fila, pedidos dos amigos e quem toca
+  audio.rs     Opus de música, cópia do pacote anterior e saída com folga
+  capture.rs   o som só do app de música (ScreenCaptureKit)
+  player.rs    lê e controla o Spotify e o Apple Music
+  search.rs    busca do Spotify e capas do iTunes
+  lyrics.rs    letra sincronizada
+  eq.rs        equalizador
+  app.rs       as telas; glass_gl.rs é o vidro, o mesmo do Noir
+net/           a rede do Noir, com a mensagem "musica" repassada pela sala
 ```
 
-Testes sem clicar: `NM_DEMO=1` (Noir Music de mentira), `NM_AUTO=host`, `NM_AUTO=join:CODIGO`,
-`NM_VOLUME=0`, `NM_SHOT=tela.png`. Registro em `~/Library/Application Support/Noir Music/log.txt`
-(Windows: `%APPDATA%\Noir Music\log.txt`).
+O caminho da mudança para dentro do Noir está em [INTEGRAR_NOIR.md](INTEGRAR_NOIR.md).
+
+<details>
+<summary><b>Usar o app original</b></summary>
+
+<br>
+
+- **Windows, só para ouvir:** baixe o [NoirMusic-Windows.zip](https://github.com/licasmp4/Noir-Music/releases/download/windows/NoirMusic-Windows.zip), extraia e abra o `NoirMusic.exe`.
+- **Mac:** compile com `./mac/build-app.sh` (precisa de `brew install opus`). Na primeira vez, o Mac pede permissão de **Gravação de Tela e Áudio do Sistema** e de **Automação**.
+
+| Busca | Como |
+|:---|:---|
+| **Spotify** | O catálogo inteiro. Quem toca cria um app grátis em [developer.spotify.com](https://developer.spotify.com/dashboard) e cola o Client ID e o Secret nos ajustes. |
+| **Apple Music** | A biblioteca de quem toca. O catálogo inteiro exige a conta de desenvolvedor da Apple. |
+
+</details>
+
+<details>
+<summary><b>Testar sem clicar</b></summary>
+
+<br>
+
+`NM_DEMO=1` abre com dados de mentira. Também há `NM_AUTO=host`, `NM_AUTO=join:CODIGO`, `NM_VOLUME=0` e `NM_SHOT=tela.png`.
+
+O registro fica em `~/Library/Application Support/Noir Music/log.txt` (Mac) ou `%APPDATA%\Noir Music\log.txt` (Windows).
+
+</details>
+
+> [!WARNING]
+> Retransmitir o som do Spotify ou do Apple Music vai contra os termos de uso deles. Use com o seu grupo de amigos, por sua conta.
+
+<br>
+
+<p align="center">Criado por <a href="https://github.com/licasmp4"><b>licas.mp3</b></a></p>
